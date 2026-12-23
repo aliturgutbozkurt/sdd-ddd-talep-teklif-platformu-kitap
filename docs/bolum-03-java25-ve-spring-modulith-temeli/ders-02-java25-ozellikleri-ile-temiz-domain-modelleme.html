@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ders 3.2: Java 25 Özellikleri ile Temiz Domain Modelleme — SDD &amp; DDD ile Talep-Teklif Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root-prefix="../" data-lesson-id="bolum-03-java25-ve-spring-modulith-temeli/ders-02-java25-ozellikleri-ile-temiz-domain-modelleme" data-lesson-title="Ders 3.2: Java 25 Özellikleri ile Temiz Domain Modelleme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn menu-btn" type="button" onclick="toggleSidebar()">☰ Menü</button>
+      <a class="brand" href="../index.html"><span>TeklifAkışı</span> · SDD &amp; DDD Kitabı</a>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" type="button" onclick="adjustFont(-1)" title="Yazıyı küçült">A-</button>
+      <button class="icon-btn" type="button" onclick="adjustFont(1)" title="Yazıyı büyüt">A+</button>
+      <button class="icon-btn" id="theme-btn" type="button" onclick="cycleTheme()">☀️ Açık</button>
+      <a class="icon-btn" href="https://github.com/aliturgutbozkurt/sdd-ddd-talep-teklif-platformu-kitap/raw/main/SDD-ve-DDD-ile-Talep-Teklif-Platformu.pdf" target="_blank" rel="noopener">📄 PDF</a>
+      <a class="icon-btn" href="https://github.com/aliturgutbozkurt/sdd-ddd-talep-teklif-platformu-kitap" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <input class="search-input" id="search-input" type="search" placeholder="70 ders içinde ara..." aria-label="Ders ara" />
+        <div class="read-stats">
+          <span id="read-count">0 / 70 Ders Okundu</span>
+        </div>
+        <div class="read-mini-bar"><div class="read-mini-fill" id="read-fill"></div></div>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">01</span><span>Simon Martinelli&#x27;nin SDD Yaklaşımı, AIUP ve Claude Code Harness Mühendisliği</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-01-vibe-codingden-spec-driven-developmenta" href="../bolum-01-sdd-ve-aiup-temelleri/ders-01-vibe-codingden-spec-driven-developmenta.html"><span class="done-dot">✓</span><span>Ders 1.1: Vibe Coding&#x27;den Spec-Driven Development&#x27;a (SDD) Geçiş</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-02-simon-martinelli-aiup-ve-kaynak-hakikat-tersine-cevrimi" href="../bolum-01-sdd-ve-aiup-temelleri/ders-02-simon-martinelli-aiup-ve-kaynak-hakikat-tersine-cevrimi.html"><span class="done-dot">✓</span><span>Ders 1.2: AI Unified Process (AIUP) ve Kaynak Hakikatin Tersine Çevrilmesi</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-03-claude-code-harness-engineering-claude-md-ve-mcp" href="../bolum-01-sdd-ve-aiup-temelleri/ders-03-claude-code-harness-engineering-claude-md-ve-mcp.html"><span class="done-dot">✓</span><span>Ders 1.3: Claude Code ile Harness Mühendisliği: CLAUDE.md, Skills, Hooks ve MCP</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-04-talep-teklif-platformu-vizyonu-ve-sistem-kullanim-senaryolari" href="../bolum-01-sdd-ve-aiup-temelleri/ders-04-talep-teklif-platformu-vizyonu-ve-sistem-kullanim-senaryolari.html"><span class="done-dot">✓</span><span>Ders 1.4: Talep-Teklif Platformu (TeklifAkışı) Vizyonu ve Sistem Kullanım Senaryoları</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-05-spesifikasyon-deposu-yapisi-adrler-ve-ilksel-dogrulama-dongusu" href="../bolum-01-sdd-ve-aiup-temelleri/ders-05-spesifikasyon-deposu-yapisi-adrler-ve-ilksel-dogrulama-dongusu.html"><span class="done-dot">✓</span><span>Ders 1.5: Spesifikasyon Deposu Yapısı, ADR&#x27;ler ve İlk Deterministik Doğrulama Döngüsü</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">02</span><span>Stratejik DDD ile Talep-Teklif Alanının Keşfi ve Modellemesi</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-01-event-storming-ile-talep-teklif-akisi-kesfi" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-01-event-storming-ile-talep-teklif-akisi-kesfi.html"><span class="done-dot">✓</span><span>Ders 2.1: Event Storming ile Uçtan Uca Talep-Teklif Yaşam Döngüsü</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-02-ortak-dil-ubiquitous-language-ve-sozluk-spesifikasyonu" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-02-ortak-dil-ubiquitous-language-ve-sozluk-spesifikasyonu.html"><span class="done-dot">✓</span><span>Ders 2.2: Ortak Dil (Ubiquitous Language) ve Yaşayan Sözlük Spesifikasyonu</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-03-sinirli-baglamlar-bounded-contexts-ve-alt-alan-siniflandirmasi" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-03-sinirli-baglamlar-bounded-contexts-ve-alt-alan-siniflandirmasi.html"><span class="done-dot">✓</span><span>Ders 2.3: Sınırlı Bağlamlar (Bounded Contexts) ve Çekirdek/Destekleyici/Genel Alt Alanlar</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-04-context-mapping-anti-corruption-layer-ve-sozlesme-tasarimi" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-04-context-mapping-anti-corruption-layer-ve-sozlesme-tasarimi.html"><span class="done-dot">✓</span><span>Ders 2.4: Context Mapping, Anti-Corruption Layer (ACL) ve Modül Sözleşmeleri</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-05-claude-ile-stratejik-modelden-spec-dokumanlarina-donusum" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-05-claude-ile-stratejik-modelden-spec-dokumanlarina-donusum.html"><span class="done-dot">✓</span><span>Ders 2.5: Claude Code ile Stratejik Modelden Markdown Spesifikasyonlarına Dönüşüm</span></a></div></div><div class="chap-group open"><button class="chap-toggle" type="button"><span class="chap-num">03</span><span>Java 25, Spring Boot ve Spring Modulith ile Modüler Monolit Temeli</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-01-neden-mikroservis-degil-moduler-monolit" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-01-neden-mikroservis-degil-moduler-monolit.html"><span class="done-dot">✓</span><span>Ders 3.1: Neden Mikroservis Değil Modüler Monolit? Spring Modulith Felsefesi</span></a><a class="lesson-link active" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-02-java25-ozellikleri-ile-temiz-domain-modelleme" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-02-java25-ozellikleri-ile-temiz-domain-modelleme.html"><span class="done-dot">✓</span><span>Ders 3.2: Java 25 Özellikleri ile Temiz Domain Modelleme</span></a><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-03-proje-iskeleti-paket-yapisi-ve-modul-sinirlari" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-03-proje-iskeleti-paket-yapisi-ve-modul-sinirlari.html"><span class="done-dot">✓</span><span>Ders 3.3: Proje İskeleti, Paket Yapısı ve Modül Sınırlarının (@ApplicationModule) Kurulumu</span></a><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-04-spring-modulith-event-publication-registry-ve-outbox" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-04-spring-modulith-event-publication-registry-ve-outbox.html"><span class="done-dot">✓</span><span>Ders 3.4: Spring Modulith Event Publication Registry ve Transactional Outbox Kalıbı</span></a><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-05-claude-ile-modul-iskeleti-uretimi-ve-verify-kapisi" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-05-claude-ile-modul-iskeleti-uretimi-ve-verify-kapisi.html"><span class="done-dot">✓</span><span>Ders 3.5: Claude Code ile Modül İskeleti Üretimi ve ApplicationModules.verify() Kapısı</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">04</span><span>Taktiksel DDD — Değer Nesneleri, Varlıklar ve Aggregate Tasarımı</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-01-java25-recordlari-ile-degismez-deger-nesneleri" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-01-java25-recordlari-ile-degismez-deger-nesneleri.html"><span class="done-dot">✓</span><span>Ders 4.1: Java 25 Record&#x27;ları ile Değişmez Değer Nesneleri (Value Objects)</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-02-service-request-aggregate-koku-ve-invariantlar" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-02-service-request-aggregate-koku-ve-invariantlar.html"><span class="done-dot">✓</span><span>Ders 4.2: ServiceRequest (Talep) Aggregate Kökü ve Değişmezlik (Invariant) Kuralları</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-03-proposal-aggregate-koku-ve-durum-makinesi" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-03-proposal-aggregate-koku-ve-durum-makinesi.html"><span class="done-dot">✓</span><span>Ders 4.3: Proposal (Teklif) Aggregate Kökü ve Teklif Yaşam Döngüsü Durum Makinesi</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-04-domain-events-domain-services-ve-policy-kaliplari" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-04-domain-events-domain-services-ve-policy-kaliplari.html"><span class="done-dot">✓</span><span>Ders 4.4: Domain Events, Domain Services ve Policy (Specification) Kalıpları</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-05-sdd-dongusu-ile-taktiksel-modelin-claude-ile-kodlanmasi" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-05-sdd-dongusu-ile-taktiksel-modelin-claude-ile-kodlanmasi.html"><span class="done-dot">✓</span><span>Ders 4.5: SDD Döngüsü ile Taktiksel Modelin Claude Code Tarafından Kodlanması ve İncelenmesi</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">05</span><span>Veri Kalıcılığı — jOOQ, Flyway, PostgreSQL ve CQRS Ayrımı</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-01-simon-martinelli-pragmatik-veri-yaklasimi-jooq" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-01-simon-martinelli-pragmatik-veri-yaklasimi-jooq.html"><span class="done-dot">✓</span><span>Ders 5.1: Simon Martinelli&#x27;nin Pragmatik Veri Yaklaşımı: Neden jOOQ + Type-Safe SQL?</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-02-flyway-gocleri-sema-izolasyonu-ve-tablo-sahipligi" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-02-flyway-gocleri-sema-izolasyonu-ve-tablo-sahipligi.html"><span class="done-dot">✓</span><span>Ders 5.2: Flyway Göçleri, Şema İzolasyonu ve Modül Bazlı Tablo Sahipliği</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-03-yazma-modeli-ve-okuma-modeli-cqrs-projeksiyonlari" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-03-yazma-modeli-ve-okuma-modeli-cqrs-projeksiyonlari.html"><span class="done-dot">✓</span><span>Ders 5.3: Yazma Modeli (Aggregate Repository) ve Okuma Modeli (CQRS Projeksiyonları)</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-04-sayfalama-indeksleme-ve-n-plus-1-onleme" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-04-sayfalama-indeksleme-ve-n-plus-1-onleme.html"><span class="done-dot">✓</span><span>Ders 5.4: Sayfalama (Keyset &amp; Offset Pagination), İndeksleme ve N+1 Sorgularının Önlenmesi</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-05-testcontainers-postgresql-entegrasyon-testleri" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-05-testcontainers-postgresql-entegrasyon-testleri.html"><span class="done-dot">✓</span><span>Ders 5.5: Testcontainers + PostgreSQL ile Gerçek Veritabanı Entegrasyon Testleri</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">06</span><span>Uygulama Servisleri, Olay Güdümlü Modül İletişimi ve Eşleştirme Motoru</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-01-talep-yayinlama-ve-dogrulama-akisi" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-01-talep-yayinlama-ve-dogrulama-akisi.html"><span class="done-dot">✓</span><span>Ders 6.1: Talep Yayınlama ve Doğrulama Akışı (requests Modülü)</span></a><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-02-teklif-verme-revizyon-ve-geri-cekme-akisi" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-02-teklif-verme-revizyon-ve-geri-cekme-akisi.html"><span class="done-dot">✓</span><span>Ders 6.2: Teklif Verme, Revizyon ve Geri Çekme Akışı (proposals Modülü)</span></a><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-03-olay-gudumlu-bildirim-ve-akilli-uzman-eslestirme" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-03-olay-gudumlu-bildirim-ve-akilli-uzman-eslestirme.html"><span class="done-dot">✓</span><span>Ders 6.3: Olay Güdümlü Bildirim ve Akıllı Uzman Eşleştirme (matching &amp; notifications Modülleri)</span></a><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-04-teklif-kabulu-sozlesme-ve-idempotent-saga" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-04-teklif-kabulu-sozlesme-ve-idempotent-saga.html"><span class="done-dot">✓</span><span>Ders 6.4: Teklif Kabulü, Sözleşme Oluşturma ve İdempotent Saga / Process Manager (contracts Modülü)</span></a><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-05-itibar-degerlendirme-ve-itiraz-yonetimi" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-05-itibar-degerlendirme-ve-itiraz-yonetimi.html"><span class="done-dot">✓</span><span>Ders 6.5: İtibar, Değerlendirme ve İtiraz Yönetimi (reputation &amp; disputes Modülleri)</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">07</span><span>ArchUnit ve Spring Modulith ile Mimari Yönetişim ve AI Korkulukları</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-01-ai-kod-uretiminde-mimari-suruklenmeyi-onlemek" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-01-ai-kod-uretiminde-mimari-suruklenmeyi-onlemek.html"><span class="done-dot">✓</span><span>Ders 7.1: AI Kod Üretiminde Mimari Sürüklenmeyi (Architectural Drift) Önlemek</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-02-archunit-katmanli-altigen-ve-sogan-mimari-kurallari" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-02-archunit-katmanli-altigen-ve-sogan-mimari-kurallari.html"><span class="done-dot">✓</span><span>Ders 7.2: ArchUnit ile Katmanlı, Altıgen (Hexagonal) ve Soğan (Onion) Mimari Kuralları</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-03-domain-safligi-dongusel-bagimlilik-ve-paket-gizliligi" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-03-domain-safligi-dongusel-bagimlilik-ve-paket-gizliligi.html"><span class="done-dot">✓</span><span>Ders 7.3: Domain Saflığı, Döngüsel Bağımlılık Yasağı ve Paket Gizliliği Testleri</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-04-spring-modulith-dokumantasyon-ve-modul-test-izolasyonu" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-04-spring-modulith-dokumantasyon-ve-modul-test-izolasyonu.html"><span class="done-dot">✓</span><span>Ders 7.4: Spring Modulith Dokümantasyon Üretimi (C4 / PlantUML) ve Modül Test İzolasyonu</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-05-claude-geri-bildirim-dongusune-archunit-entegrasyonu" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-05-claude-geri-bildirim-dongusune-archunit-entegrasyonu.html"><span class="done-dot">✓</span><span>Ders 7.5: Claude Code Geri Bildirim Döngüsüne ArchUnit ve Özel Kural Motoru Entegrasyonu</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">08</span><span>Biçimsel Yöntemlere Giriş ve TLA+ ile Dağıtık Durum Model Denetimi</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-01-testler-neden-yetmez-sdd-ve-bicimsel-yontemler" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-01-testler-neden-yetmez-sdd-ve-bicimsel-yontemler.html"><span class="done-dot">✓</span><span>Ders 8.1: Testler Neden Yetmez? SDD + Biçimsel Yöntemler Birleşimi</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-02-tla-plus-ve-pluscal-temelleri-safety-ve-liveness" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-02-tla-plus-ve-pluscal-temelleri-safety-ve-liveness.html"><span class="done-dot">✓</span><span>Ders 8.2: TLA+ ve PlusCal Temelleri: Durumlar, Eylemler, Güvenlik (Safety) ve Canlılık (Liveness)</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-03-teklif-kabulunde-cifte-kazanan-yaris-durumu-tla" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-03-teklif-kabulunde-cifte-kazanan-yaris-durumu-tla.html"><span class="done-dot">✓</span><span>Ders 8.3: Teklif Kabulünde Çifte Kazanan (Double-Accept) Yarış Durumunun TLA+ ile Modellenmesi</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-04-event-publication-registry-outbox-tlc-dogrulamasi" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-04-event-publication-registry-outbox-tlc-dogrulamasi.html"><span class="done-dot">✓</span><span>Ders 8.4: Event Publication Registry ve Outbox Teslimat Garantilerinin TLC Model Denetleyici ile Doğrulanması</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-05-claude-ile-tla-spesifikasyonu-ve-karsi-ornek-okuma" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-05-claude-ile-tla-spesifikasyonu-ve-karsi-ornek-okuma.html"><span class="done-dot">✓</span><span>Ders 8.5: Claude Code ile TLA+ Spesifikasyonu Yazma, Karşı-Örnek (Counterexample) Okuma ve Java Koduna Yansıtma</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">09</span><span>Z3 SMT Çözücü ile İş Kuralları, Fiyatlandırma ve Kısıt Doğrulaması</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-01-smt-ve-z3-temelleri" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-01-smt-ve-z3-temelleri.html"><span class="done-dot">✓</span><span>Ders 9.1: SMT (Satisfiability Modulo Theories) ve Z3 Temelleri</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-02-talep-teklif-is-kurallarinin-z3-tutarlilik-analizi" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-02-talep-teklif-is-kurallarinin-z3-tutarlilik-analizi.html"><span class="done-dot">✓</span><span>Ders 9.2: Talep-Teklif İş Kurallarının (SLA, Bütçe Aralığı, Zaman Çakışması) Z3 ile Tutarlılık Analizi</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-03-teklif-siralama-ve-cok-kriterli-eslestirme-z3-optimize" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-03-teklif-siralama-ve-cok-kriterli-eslestirme-z3-optimize.html"><span class="done-dot">✓</span><span>Ders 9.3: Teklif Sıralama, Puanlama ve Çok Kriterli Eşleştirme Optimizasyonu (Z3 Optimize)</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-04-java-z3-entegrasyonu-ve-jqwik-ozellik-testleri" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-04-java-z3-entegrasyonu-ve-jqwik-ozellik-testleri.html"><span class="done-dot">✓</span><span>Ders 9.4: Java&#x27;dan Z3 Entegrasyonu ve Otomatik Sınır Değer / Özellik Tabanlı Test Üretimi (jqwik + Z3)</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-05-spesifikasyon-celiskilerini-kod-yazmadan-z3-ile-yakalamak" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-05-spesifikasyon-celiskilerini-kod-yazmadan-z3-ile-yakalamak.html"><span class="done-dot">✓</span><span>Ders 9.5: Spesifikasyon Çelişkilerini Kod Yazmadan Önce Z3 ile Yakalamak</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">10</span><span>Lean 4 İspat Yardımcısı ile Çekirdek Domain Değişmezlerinin Matematiksel İspatı</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-01-bagimli-tipler-ve-curry-howard-eslesmesi" href="../bolum-10-lean4-ispat-yardimcisi/ders-01-bagimli-tipler-ve-curry-howard-eslesmesi.html"><span class="done-dot">✓</span><span>Ders 10.1: Bağımlı Tipler (Dependent Types) ve Curry-Howard Eşleşmesine Pragmatik Bakış</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-02-lean4-kurulumu-ve-talep-teklif-durum-makinesi" href="../bolum-10-lean4-ispat-yardimcisi/ders-02-lean4-kurulumu-ve-talep-teklif-durum-makinesi.html"><span class="done-dot">✓</span><span>Ders 10.2: Lean 4 Kurulumu ve Talep-Teklif Durum Makinesinin Biçimsel Tanımı</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-03-para-aritmetigi-komisyonsuz-butce-ve-emanet-dengesi" href="../bolum-10-lean4-ispat-yardimcisi/ders-03-para-aritmetigi-komisyonsuz-butce-ve-emanet-dengesi.html"><span class="done-dot">✓</span><span>Ders 10.3: Para Aritmetiği, Komisyonsuz Bütçe Korunumu ve Emanet (Escrow) Dengesinin İspatı</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-04-idempotensi-monotonik-gecisler-ve-iptal-iade-teoremleri" href="../bolum-10-lean4-ispat-yardimcisi/ders-04-idempotensi-monotonik-gecisler-ve-iptal-iade-teoremleri.html"><span class="done-dot">✓</span><span>Ders 10.4: İdempotensi, Monotonik Durum Geçişleri ve İptal/İade Kurallarının Teoremleri</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-05-lean4-ispatlarindan-java25-tip-guvenli-tasarima-kopru" href="../bolum-10-lean4-ispat-yardimcisi/ders-05-lean4-ispatlarindan-java25-tip-guvenli-tasarima-kopru.html"><span class="done-dot">✓</span><span>Ders 10.5: Lean 4 İspatlarından Java 25 Tip Güvenli Tasarıma (Sealed Interfaces &amp; Exhaustive Switch) Köprü</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">11</span><span>Modern Donanımdan En İyi Şekilde Yararlanma — Java 25 ve Mekanik Sempati</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-01-mekanik-sempati-cpu-onbellekleri-ve-bellek-yerelligi" href="../bolum-11-modern-donanim-ve-java25-performans/ders-01-mekanik-sempati-cpu-onbellekleri-ve-bellek-yerelligi.html"><span class="done-dot">✓</span><span>Ders 11.1: Mekanik Sempati (Mechanical Sympathy): CPU Önbellekleri, False Sharing ve Bellek Yerelliği</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-02-java25-virtual-threads-structured-concurrency-ve-scoped-values" href="../bolum-11-modern-donanim-ve-java25-performans/ders-02-java25-virtual-threads-structured-concurrency-ve-scoped-values.html"><span class="done-dot">✓</span><span>Ders 11.2: Java 25 Virtual Threads (Project Loom), Structured Concurrency ve Scoped Values</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-03-generational-zgc-compact-object-headers-ve-dusuk-gecikme" href="../bolum-11-modern-donanim-ve-java25-performans/ders-03-generational-zgc-compact-object-headers-ve-dusuk-gecikme.html"><span class="done-dot">✓</span><span>Ders 11.3: Generational ZGC, Compact Object Headers (JEP 519) ve Düşük Gecikmeli Bellek Yönetimi</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-04-vector-api-simd-ve-ffm-api-ile-teklif-puanlama" href="../bolum-11-modern-donanim-ve-java25-performans/ders-04-vector-api-simd-ve-ffm-api-ile-teklif-puanlama.html"><span class="done-dot">✓</span><span>Ders 11.4: Vector API (SIMD) ve Foreign Function &amp; Memory (FFM) API ile Yüksek Hızlı Teklif Puanlama</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-05-jmh-benchmark-aot-onbellekleme-ve-graalvm-karsilastirmasi" href="../bolum-11-modern-donanim-ve-java25-performans/ders-05-jmh-benchmark-aot-onbellekleme-ve-graalvm-karsilastirmasi.html"><span class="done-dot">✓</span><span>Ders 11.5: JMH Mikro-Benchmark, Ahead-of-Time (AOT) Önbellekleme (JEP 483/514/515) ve GraalVM Karşılaştırması</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">12</span><span>Gözlemlenebilirlik (Observability) — OpenTelemetry, Micrometer ve İş Metrikleri</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-01-uc-sutun-ve-surekli-profilleme-jfr" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-01-uc-sutun-ve-surekli-profilleme-jfr.html"><span class="done-dot">✓</span><span>Ders 12.1: Üç Sütun + Profilleme: Loglar, Metrikler, Dağıtık İzler (Traces) ve Sürekli Profilleme (JFR)</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-02-spring-boot-opentelemetry-modul-arasi-iz-yayilimi" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-02-spring-boot-opentelemetry-modul-arasi-iz-yayilimi.html"><span class="done-dot">✓</span><span>Ders 12.2: Spring Boot + OpenTelemetry ile Modüller Arası İz Yayılımı (Context Propagation)</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-03-is-odakli-metrikler-golden-signals-ve-domain-kpilari" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-03-is-odakli-metrikler-golden-signals-ve-domain-kpilari.html"><span class="done-dot">✓</span><span>Ders 12.3: İş Odaklı Metrikler (Golden Signals &amp; Domain KPI&#x27;ları: Teklif Dönüşüm Oranı, Eşleşme Süresi)</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-04-yapilandirilmis-loglama-korelasyon-ve-kvkk-maskeleme" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-04-yapilandirilmis-loglama-korelasyon-ve-kvkk-maskeleme.html"><span class="done-dot">✓</span><span>Ders 12.4: Yapılandırılmış Loglama, Korelasyon Kimlikleri ve KVKK Uyumlu Veri Maskeleme</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-05-grafana-tempo-prometheus-ve-slo-sli-panolari" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-05-grafana-tempo-prometheus-ve-slo-sli-panolari.html"><span class="done-dot">✓</span><span>Ders 12.5: Grafana, Tempo, Prometheus ve Alerting ile SLO/SLI Tabanlı İşletim Panoları</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">13</span><span>API, Arayüz ve Sözleşme Odaklı Entegrasyonlar</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-01-pragmatik-arayuz-secenekleri-vaadin-ve-rest-openapi" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-01-pragmatik-arayuz-secenekleri-vaadin-ve-rest-openapi.html"><span class="done-dot">✓</span><span>Ders 13.1: Pragmatik Arayüz Seçenekleri: Vaadin Full-Stack Java vs. REST/OpenAPI + Modern Web</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-02-problem-details-rfc9457-idempotency-ve-versiyonlu-api" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-02-problem-details-rfc9457-idempotency-ve-versiyonlu-api.html"><span class="done-dot">✓</span><span>Ders 13.2: Problem Details (RFC 9457), İdempotency-Key ve Versiyonlu API Tasarımı</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-03-gercek-zamanli-teklif-bildirimleri-sse-ve-virtual-threads" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-03-gercek-zamanli-teklif-bildirimleri-sse-ve-virtual-threads.html"><span class="done-dot">✓</span><span>Ders 13.3: Gerçek Zamanlı Teklif Bildirimleri: Server-Sent Events (SSE) ve Virtual Thread Akışları</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-04-tuketici-odakli-sozlesme-testleri-ve-openapi-dogrulamasi" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-04-tuketici-odakli-sozlesme-testleri-ve-openapi-dogrulamasi.html"><span class="done-dot">✓</span><span>Ders 13.4: Tüketici Odaklı Sözleşme Testleri ve OpenAPI Spesifikasyonundan Otomatik Doğrulama</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-05-claude-ile-uctan-uca-ozellik-dilimi-vertical-slice" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-05-claude-ile-uctan-uca-ozellik-dilimi-vertical-slice.html"><span class="done-dot">✓</span><span>Ders 13.5: Claude Code ile Uçtan Uca Özellik Dilimi (Vertical Slice) Geliştirme Pratiği</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">14</span><span>Üretim Hazırlığı, Güvenlik, Evrimsel Mimari ve Uçtan Uca Teslim</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-01-ci-cd-kalite-kapilari-spec-archunit-tla-z3-lean-pipeline" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-01-ci-cd-kalite-kapilari-spec-archunit-tla-z3-lean-pipeline.html"><span class="done-dot">✓</span><span>Ders 14.1: Birleşik Kalite Kapısı (CI/CD): Spec Lint, ArchUnit, TLA+, Z3, Lean 4 ve JUnit Pipeline&#x27;ı</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-02-kapsamli-test-piramidi-testcontainers-ve-kaos-testleri" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-02-kapsamli-test-piramidi-testcontainers-ve-kaos-testleri.html"><span class="done-dot">✓</span><span>Ders 14.2: Kapsamlı Test Stratejisi: Testcontainers, Mutasyon Testi (PITest) ve Kaos Mühendisliği</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-03-guvenlik-kvkk-denetim-izleri-ve-sifreli-veri-yonetimi" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-03-guvenlik-kvkk-denetim-izleri-ve-sifreli-veri-yonetimi.html"><span class="done-dot">✓</span><span>Ders 14.3: Güvenlik, Çok Kiracılık, Denetim İzleri (Audit Log) ve KVKK/Şifreleme Mimarisi</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-04-sifir-kesintili-yayin-expand-contract-ve-gozlemlenebilir-rollout" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-04-sifir-kesintili-yayin-expand-contract-ve-gozlemlenebilir-rollout.html"><span class="done-dot">✓</span><span>Ders 14.4: Sıfır Kesintili Yayın: Expand-Contract Şema Göçleri ve Gözlemlenebilir Canary Rollout</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-05-mimari-evrim-canli-spesifikasyonlar-ve-gelecek-yol-haritasi" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-05-mimari-evrim-canli-spesifikasyonlar-ve-gelecek-yol-haritasi.html"><span class="done-dot">✓</span><span>Ders 14.5: Yaşayan Spesifikasyonlarla Mimari Evrim ve Kitabın Özeti: Yeni Nesil Yazılım Mühendisliği</span></a></div></div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="article">
+        <div class="breadcrumb"><a href="../index.html">Ana Sayfa</a> › <span>Bölüm 03: Java 25, Spring Boot ve Spring Modulith ile Modüler Monolit Temeli</span></div><div class="lesson-meta-bar"><span>⏱ Tahmini okuma: 8 dk · 1,420 kelime</span><button class="mark-done-btn" id="mark-done-btn" type="button" onclick="toggleReadCurrent()">Okundu Olarak İşaretle</button></div><h1 class="lesson-title">Ders 3.2: Java 25 Özellikleri ile Temiz Domain Modelleme</h1>
+<blockquote><p><strong>Hedef:</strong> Java 25 LTS ile kararlı hale gelen modern dil özelliklerini (Records, Sealed Interfaces, Exhaustive Pattern Matching, Flexible Constructor Bodies, Scoped Values, Module Import Declarations ve Primitive Types in Patterns) kullanarak TeklifAkışı domain kurallarını derleme zamanında güvenli ve okunabilir biçimde modellemek.</p></blockquote>
+<h2 id="1-kavramsal-temel-ve-mimari-gerekce">1. Kavramsal Temel ve Mimari Gerekçe</h2>
+<p>Domain-Driven Design&#x27;da amaç, iş kurallarını (invariants) dokümanlarda veya servis katmanındaki dağınık <code>if</code> bloklarında değil, doğrudan <strong>tip sisteminin (type system)</strong> içinde ifade etmektir. &quot;Geçersiz durumları temsil edilemez kılmak&quot; (make illegal states unrepresentable) ilkesi, hem insan hatalarını hem de yapay zekâ ajanlarının üretebileceği kenar durum (edge-case) bug&#x27;larını kökten azaltır.</p>
+<p>Java 25 LTS (Eylül 2025), bu ilkeyi yıllardır hiç olmadığı kadar doğal bir söz dizimiyle uygulamamızı sağlar:</p>
+<ul><li><strong>Records (JEP 395):</strong> Değer nesneleri (Value Objects), komutlar (Commands) ve alan olayları (Domain Events) için değişmez (immutable), sıfır boilerplate veri taşıyıcıları.</li><li><strong>Sealed Interfaces &amp; Exhaustive Pattern Matching (<code>switch</code>):</strong> Bir talebin veya teklifin yaşam döngüsü durumlarını kapalı cebirsel veri tipleri (Algebraic Data Types — ADT) olarak modelleme; yeni bir durum eklendiğinde tüm <code>switch</code> ifadelerinin derleme hatası vermesini sağlama.</li><li><strong>Flexible Constructor Bodies (JEP 513):</strong> Java 25 ile final olan bu özellik, yapıcı metotlarda <code>super(...)</code> veya <code>this(...)</code> çağrısından <em>önce</em> parametre doğrulaması ve ön hesaplama yapılmasına izin verir. Böylece bozuk bir Aggregate veya Entity nesnesi hiç oluşturulmadan reddedilir.</li><li><strong>Scoped Values (JEP 506):</strong> <code>ThreadLocal</code> bellek sızıntıları olmadan, özellikle Virtual Threads (Sanal İş Parçacıkları) üzerinde değişmez ve yapısal kapsamlı bağlam (ör. <code>TenantId</code>, <code>CorrelationId</code>, <code>ActorContext</code>) taşıma.</li><li><strong>Module Import Declarations (JEP 511):</strong> <code>import module java.base;</code> gibi tek satırlık modül içe aktarımlarıyla standart kütüphane gürültüsünü azaltma.</li><li><strong>Primitive Types in Patterns (JEP 507 — Preview):</strong> <code>switch</code> ve <code>instanceof</code> desenlerinde <code>int</code>, <code>long</code>, <code>double</code> gibi ilkel tipleri boxing maliyeti olmadan doğrudan eşleştirme (TeklifAkışı&#x27;nda puanlama ve komisyon/eşik hesaplamalarında).</li></ul>
+<h2 id="2-spesifikasyon-sdd-ve-tasarim-karari">2. Spesifikasyon (SDD) ve Tasarım Kararı</h2>
+<p>TeklifAkışı&#x27;nın <code>proposals</code> (Teklifler) ve <code>shared</code> (Ortak Çekirdek) modüllerinde uygulayacağımız domain modelleme sözleşmesi aşağıdaki spesifikasyonda tanımlanmıştır:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">MARKDOWN</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-markdown"># SPEC-DOMAIN-001: Teklif Yaşam Döngüsü ve Değer Nesneleri
+
+## Değişmezler (Invariants)
+1. `Money`: Tutar negatif olamaz (`amount &gt;= 0`), para birimi ISO-4217 uyumlu
+   (`TRY`, `USD`, `EUR`) olmalıdır. Farklı para birimleri toplanamaz.
+2. `ProposalState`: Bir teklif yalnızca şu 4 durumdan birinde olabilir:
+   - `Draft(Instant createdAt)`
+   - `Submitted(Instant submittedAt, Money offeredPrice, int deliveryDays)`
+   - `Accepted(Instant acceptedAt, UUID contractId)`
+   - `Rejected(Instant rejectedAt, String reason)`
+3. Bir teklif `Submitted` durumundayken `deliveryDays` en az 1, en fazla 365 gün
+   olmalıdır.
+4. `Proposal` alt sınıfları (ör. `FixedPriceProposal`) üst sınıf yapıcısına
+   geçmeden önce fiyat ve teslim süresi doğrulamasını yapmalıdır (fail-fast).
+5. İstek bağlamındaki `ActorContext` (kimlik ve korelasyon ID), `ThreadLocal`
+   yerine `ScopedValue` ile taşınacaktır.</code></pre></div>
+<h2 id="3-adim-adim-uygulama-teklifakisi">3. Adım Adım Uygulama (TeklifAkışı)</h2>
+<h3 id="3-1-module-import-declarations-jep-511-ve-records-ile-money-deger-nesnesi">3.1. Module Import Declarations (JEP 511) ve Records ile <code>Money</code> Değer Nesnesi</h3>
+<p>Java 25&#x27;te <code>import module java.base;</code> bildirimiyle <code>BigDecimal</code>, <code>Currency</code>, <code>Objects</code>, <code>UUID</code> gibi tüm temel sınıfları tek tek import etmeden temiz bir değer nesnesi yazabiliriz:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.shared;
+
+import module java.base;
+
+public record Money(BigDecimal amount, String currency) {
+
+    private static final Set&lt;String&gt; SUPPORTED_CURRENCIES = Set.of(&quot;TRY&quot;, &quot;USD&quot;, &quot;EUR&quot;);
+
+    public Money {
+        Objects.requireNonNull(amount, &quot;Tutar boş olamaz&quot;);
+        Objects.requireNonNull(currency, &quot;Para birimi boş olamaz&quot;);
+        if (amount.signum() &lt; 0) {
+            throw new IllegalArgumentException(&quot;Tutar negatif olamaz: &quot; + amount);
+        }
+        if (!SUPPORTED_CURRENCIES.contains(currency)) {
+            throw new IllegalArgumentException(&quot;Desteklenmeyen para birimi: &quot; + currency);
+        }
+        amount = amount.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public Money add(Money other) {
+        if (!this.currency.equals(other.currency)) {
+            throw new IllegalArgumentException(
+                    &quot;Farklı para birimleri toplanamaz: &quot; + this.currency + &quot; vs &quot; + other.currency
+            );
+        }
+        return new Money(this.amount.add(other.amount), this.currency);
+    }
+
+    public static Money tryOf(String value) {
+        return new Money(new BigDecimal(value), &quot;TRY&quot;);
+    }
+}</code></pre></div>
+<h3 id="3-2-sealed-interfaces-ve-exhaustive-pattern-matching">3.2. Sealed Interfaces ve Exhaustive Pattern Matching</h3>
+<p>Teklifin her durumunu yalnızca o durumda anlamlı olan alanlarla birlikte kapalı bir arayüz hiyerarşisinde modelliyoruz. Böylece <code>Draft</code> halindeki bir teklifin <code>contractId</code> alanının <code>null</code> olma ihtimali tip düzeyinde ortadan kalkar:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.proposals;
+
+import module java.base;
+import com.teklifakisi.shared.Money;
+
+public sealed interface ProposalState
+        permits ProposalState.Draft,
+                ProposalState.Submitted,
+                ProposalState.Accepted,
+                ProposalState.Rejected {
+
+    record Draft(Instant createdAt) implements ProposalState {
+        public Draft {
+            Objects.requireNonNull(createdAt, &quot;createdAt zorunludur&quot;);
+        }
+    }
+
+    record Submitted(Instant submittedAt, Money offeredPrice, int deliveryDays) implements ProposalState {
+        public Submitted {
+            Objects.requireNonNull(submittedAt, &quot;submittedAt zorunludur&quot;);
+            Objects.requireNonNull(offeredPrice, &quot;offeredPrice zorunludur&quot;);
+            if (deliveryDays &lt; 1 || deliveryDays &gt; 365) {
+                throw new IllegalArgumentException(&quot;Teslim süresi 1-365 gün aralığında olmalıdır&quot;);
+            }
+        }
+    }
+
+    record Accepted(Instant acceptedAt, UUID contractId) implements ProposalState {
+        public Accepted {
+            Objects.requireNonNull(acceptedAt, &quot;acceptedAt zorunludur&quot;);
+            Objects.requireNonNull(contractId, &quot;contractId zorunludur&quot;);
+        }
+    }
+
+    record Rejected(Instant rejectedAt, String reason) implements ProposalState {
+        public Rejected {
+            Objects.requireNonNull(rejectedAt, &quot;rejectedAt zorunludur&quot;);
+            if (reason == null || reason.isBlank()) {
+                throw new IllegalArgumentException(&quot;Ret gerekçesi boş olamaz&quot;);
+            }
+        }
+    }
+}</code></pre></div>
+<p>Bu kapalı hiyerarşi üzerinde <code>default</code> dalına ihtiyaç duymadan <strong>kapsamlı (exhaustive) pattern matching</strong> yazabiliriz:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.proposals;
+
+public final class ProposalStatusSummarizer {
+
+    private ProposalStatusSummarizer() {}
+
+    public static String summarize(ProposalState state) {
+        return switch (state) {
+            case ProposalState.Draft(var createdAt) -&gt;
+                    &quot;Taslak (Oluşturulma: &quot; + createdAt + &quot;)&quot;;
+            case ProposalState.Submitted(_, var price, var days) -&gt;
+                    &quot;Gönderildi — &quot; + price.amount() + &quot; &quot; + price.currency() + &quot; / &quot; + days + &quot; gün&quot;;
+            case ProposalState.Accepted(_, var contractId) -&gt;
+                    &quot;Kabul Edildi (Sözleşme: &quot; + contractId + &quot;)&quot;;
+            case ProposalState.Rejected(_, var reason) -&gt;
+                    &quot;Reddedildi: &quot; + reason;
+        };
+    }
+}</code></pre></div>
+<p>İleride <code>Withdrawn</code> (Geri Çekildi) durumu eklenirse, derleyici bu <code>switch</code> ifadesinin eksik kaldığını anında hata olarak bildirir. Ayrıca kullanılmayan bileşenler için <code>_</code> (Unnamed Patterns — JEP 456) kodu sadeleştirir.</p>
+<h3 id="3-3-flexible-constructor-bodies-jep-513-ile-super-oncesi-dogrulama">3.3. Flexible Constructor Bodies (JEP 513) ile <code>super()</code> Öncesi Doğrulama</h3>
+<p>Java 25 öncesinde bir alt sınıf yapıcısında ilk satır mutlaka <code>super(...)</code> olmak zorundaydı; bu da doğrulama mantığını statik yardımcı metotlara sıkıştırmaya neden oluyordu. JEP 513 ile artık <code>super(...)</code> öncesi doğrudan doğrulama yapabiliyoruz:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.proposals;
+
+import com.teklifakisi.shared.Money;
+import java.util.Objects;
+import java.util.UUID;
+
+public abstract class BaseProposal {
+    private final UUID id;
+    private final UUID requestId;
+    private final Money price;
+
+    protected BaseProposal(UUID id, UUID requestId, Money price) {
+        this.id = Objects.requireNonNull(id);
+        this.requestId = Objects.requireNonNull(requestId);
+        this.price = Objects.requireNonNull(price);
+    }
+
+    public UUID id() { return id; }
+    public UUID requestId() { return requestId; }
+    public Money price() { return price; }
+}
+
+public final class FixedPriceProposal extends BaseProposal {
+    private final int deliveryDays;
+
+    public FixedPriceProposal(UUID id, UUID requestId, Money price, int deliveryDays) {
+        // Java 25 JEP 513: super() çağrısından önce domain değişmezlerini doğrula!
+        if (price == null || price.amount().signum() &lt;= 0) {
+            throw new IllegalArgumentException(&quot;Sabit fiyatlı teklif tutarı sıfırdan büyük olmalıdır&quot;);
+        }
+        if (deliveryDays &lt; 1 || deliveryDays &gt; 365) {
+            throw new IllegalArgumentException(&quot;Teslim süresi 1-365 gün arasında olmalıdır&quot;);
+        }
+        super(id, requestId, price);
+        this.deliveryDays = deliveryDays;
+    }
+
+    public int deliveryDays() { return deliveryDays; }
+}</code></pre></div>
+<h3 id="3-4-scoped-values-jep-506-ile-guvenli-islem-baglami">3.4. Scoped Values (JEP 506) ile Güvenli İşlem Bağlamı</h3>
+<p>HTTP isteğinden veya asenkron olay dinleyicisinden gelen aktör bilgisini <code>ThreadLocal</code> sızıntı riski olmadan Virtual Threads üzerinde taşıyalım:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.shared;
+
+import java.util.UUID;
+
+public record ActorContext(UUID userId, String role, String correlationId) {
+
+    public static final ScopedValue&lt;ActorContext&gt; CURRENT = ScopedValue.newInstance();
+
+    public static ActorContext requireCurrent() {
+        return CURRENT.orElseThrow(() -&gt;
+                new IllegalStateException(&quot;Aktif ActorContext bulunamadı&quot;));
+    }
+}</code></pre></div>
+<p>Kullanım sırasında kapsam blok sonunda otomatik temizlenir:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">ScopedValue.where(ActorContext.CURRENT, new ActorContext(userId, &quot;PROVIDER&quot;, correlationId))
+        .run(() -&gt; submitProposalUseCase.execute(command));</code></pre></div>
+<h3 id="3-5-primitive-types-in-patterns-jep-507-ile-itibar-puani-siniflandirmasi">3.5. Primitive Types in Patterns (JEP 507) ile İtibar Puanı Sınıflandırması</h3>
+<p><code>reputation</code> modülünde ilkel <code>int</code> puan değerlerini kutulama (boxing) yapmadan doğrudan <code>switch</code> guard&#x27;larıyla sınıflandırabiliriz (<code>--enable-preview</code> ile):</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.reputation;
+
+public final class TrustTierClassifier {
+
+    private TrustTierClassifier() {}
+
+    public static String classify(int trustScore) {
+        return switch (trustScore) {
+            case int s when s &lt; 0 || s &gt; 100 -&gt;
+                    throw new IllegalArgumentException(&quot;Güven puanı 0-100 aralığında olmalıdır&quot;);
+            case int s when s &gt;= 90 -&gt; &quot;PLATINUM&quot;;
+            case int s when s &gt;= 75 -&gt; &quot;GOLD&quot;;
+            case int s when s &gt;= 50 -&gt; &quot;SILVER&quot;;
+            default -&gt; &quot;STANDARD&quot;;
+        };
+    }
+}</code></pre></div>
+<h2 id="4-dogrulama-test-ve-korkuluklar">4. Doğrulama, Test ve Korkuluklar</h2>
+<p>Domain kurallarının gerçekten tip ve yapıcı düzeyinde korunduğunu hızlı, sıfır Spring bağlamı gerektiren birim testleriyle doğrularız:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.proposals;
+
+import com.teklifakisi.shared.ActorContext;
+import com.teklifakisi.shared.Money;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class ProposalDomainModelTest {
+
+    @Test
+    void shouldRejectZeroPriceBeforeSuperConstructor() {
+        assertThatThrownBy(() -&gt; new FixedPriceProposal(
+                UUID.randomUUID(), UUID.randomUUID(), Money.tryOf(&quot;0.00&quot;), 10
+        ))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(&quot;sıfırdan büyük&quot;);
+    }
+
+    @Test
+    void shouldIsolateActorContextWithinScopedValue() {
+        var actor = new ActorContext(UUID.randomUUID(), &quot;CUSTOMER&quot;, &quot;corr-101&quot;);
+
+        ScopedValue.where(ActorContext.CURRENT, actor).run(() -&gt;
+                assertThat(ActorContext.requireCurrent().correlationId()).isEqualTo(&quot;corr-101&quot;)
+        );
+
+        assertThat(ActorContext.CURRENT.isBound()).isFalse();
+    }
+}</code></pre></div>
+<h2 id="5-bolum-ozeti-ve-sonraki-adima-kopru">5. Bölüm Özeti ve Sonraki Adıma Köprü</h2>
+<p>Bu derste Java 25&#x27;in domain modelleme gücünü TeklifAkışı üzerinde uyguladık:</p>
+<ul><li>☑ <code>import module java.base;</code> ve <code>record</code> ile değişmez <code>Money</code> değer nesnesini yazdık.</li><li>☑ <code>sealed interface</code> ve kapsamlı <code>switch</code> pattern matching ile geçersiz teklif durumlarını tip sisteminde imkânsız kıldık.</li><li>☑ JEP 513 (Flexible Constructor Bodies) ile <code>super()</code> öncesi fail-fast doğrulama yaptık.</li><li>☑ JEP 506 (<code>ScopedValue</code>) ile Virtual Threads uyumlu, sızıntısız <code>ActorContext</code> kurduk.</li></ul>
+<p>Şimdi bu temiz Java 25 sınıflarını barındıracak gerçek Maven projesini, bağımlılıklarını ve 8 modüllü Spring Modulith paket hiyerarşisini inşa etme zamanı. <strong>Ders 3.3</strong>&#x27;te <code>pom.xml</code>, <code>@ApplicationModule</code>, <code>internal</code> gizliliği ve <code>@NamedInterface</code> kurulumunu adım adım yapacağız.</p><nav class="pager"><a class="pager-card prev" id="prev-lesson" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-01-neden-mikroservis-degil-moduler-monolit.html"><div class="pager-dir">← Önceki Ders</div><div class="pager-title">Ders 3.1: Neden Mikroservis Değil Modüler Monolit? Spring Modulith Felsefesi</div></a><a class="pager-card next" id="next-lesson" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-03-proje-iskeleti-paket-yapisi-ve-modul-sinirlari.html"><div class="pager-dir">Sonraki Ders →</div><div class="pager-title">Ders 3.3: Proje İskeleti, Paket Yapısı ve Modül Sınırlarının (@ApplicationModule) Kurulumu</div></a></nav>
+      </div>
+    </main>
+
+    <aside class="toc"><div class="toc-title">Bu Derste</div><a class="lvl-2" href="#1-kavramsal-temel-ve-mimari-gerekce">1. Kavramsal Temel ve Mimari Gerekçe</a><a class="lvl-2" href="#2-spesifikasyon-sdd-ve-tasarim-karari">2. Spesifikasyon (SDD) ve Tasarım Kararı</a><a class="lvl-2" href="#3-adim-adim-uygulama-teklifakisi">3. Adım Adım Uygulama (TeklifAkışı)</a><a class="lvl-3" href="#3-1-module-import-declarations-jep-511-ve-records-ile-money-deger-nesnesi">3.1. Module Import Declarations (JEP 511) ve Records ile Money Değer Nesnesi</a><a class="lvl-3" href="#3-2-sealed-interfaces-ve-exhaustive-pattern-matching">3.2. Sealed Interfaces ve Exhaustive Pattern Matching</a><a class="lvl-3" href="#3-3-flexible-constructor-bodies-jep-513-ile-super-oncesi-dogrulama">3.3. Flexible Constructor Bodies (JEP 513) ile super() Öncesi Doğrulama</a><a class="lvl-3" href="#3-4-scoped-values-jep-506-ile-guvenli-islem-baglami">3.4. Scoped Values (JEP 506) ile Güvenli İşlem Bağlamı</a><a class="lvl-3" href="#3-5-primitive-types-in-patterns-jep-507-ile-itibar-puani-siniflandirmasi">3.5. Primitive Types in Patterns (JEP 507) ile İtibar Puanı Sınıflandırması</a><a class="lvl-2" href="#4-dogrulama-test-ve-korkuluklar">4. Doğrulama, Test ve Korkuluklar</a><a class="lvl-2" href="#5-bolum-ozeti-ve-sonraki-adima-kopru">5. Bölüm Özeti ve Sonraki Adıma Köprü</a></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script>if (window.hljs) hljs.highlightAll();</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

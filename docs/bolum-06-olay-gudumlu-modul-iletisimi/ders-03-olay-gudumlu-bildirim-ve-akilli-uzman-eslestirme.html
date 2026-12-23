@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ders 6.3: Olay Güdümlü Bildirim ve Akıllı Uzman Eşleştirme (matching &amp; notifications Modülleri) — SDD &amp; DDD ile Talep-Teklif Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root-prefix="../" data-lesson-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-03-olay-gudumlu-bildirim-ve-akilli-uzman-eslestirme" data-lesson-title="Ders 6.3: Olay Güdümlü Bildirim ve Akıllı Uzman Eşleştirme (matching &amp; notifications Modülleri)">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn menu-btn" type="button" onclick="toggleSidebar()">☰ Menü</button>
+      <a class="brand" href="../index.html"><span>TeklifAkışı</span> · SDD &amp; DDD Kitabı</a>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" type="button" onclick="adjustFont(-1)" title="Yazıyı küçült">A-</button>
+      <button class="icon-btn" type="button" onclick="adjustFont(1)" title="Yazıyı büyüt">A+</button>
+      <button class="icon-btn" id="theme-btn" type="button" onclick="cycleTheme()">☀️ Açık</button>
+      <a class="icon-btn" href="https://github.com/aliturgutbozkurt/sdd-ddd-talep-teklif-platformu-kitap/raw/main/SDD-ve-DDD-ile-Talep-Teklif-Platformu.pdf" target="_blank" rel="noopener">📄 PDF</a>
+      <a class="icon-btn" href="https://github.com/aliturgutbozkurt/sdd-ddd-talep-teklif-platformu-kitap" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <input class="search-input" id="search-input" type="search" placeholder="70 ders içinde ara..." aria-label="Ders ara" />
+        <div class="read-stats">
+          <span id="read-count">0 / 70 Ders Okundu</span>
+        </div>
+        <div class="read-mini-bar"><div class="read-mini-fill" id="read-fill"></div></div>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">01</span><span>Simon Martinelli&#x27;nin SDD Yaklaşımı, AIUP ve Claude Code Harness Mühendisliği</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-01-vibe-codingden-spec-driven-developmenta" href="../bolum-01-sdd-ve-aiup-temelleri/ders-01-vibe-codingden-spec-driven-developmenta.html"><span class="done-dot">✓</span><span>Ders 1.1: Vibe Coding&#x27;den Spec-Driven Development&#x27;a (SDD) Geçiş</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-02-simon-martinelli-aiup-ve-kaynak-hakikat-tersine-cevrimi" href="../bolum-01-sdd-ve-aiup-temelleri/ders-02-simon-martinelli-aiup-ve-kaynak-hakikat-tersine-cevrimi.html"><span class="done-dot">✓</span><span>Ders 1.2: AI Unified Process (AIUP) ve Kaynak Hakikatin Tersine Çevrilmesi</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-03-claude-code-harness-engineering-claude-md-ve-mcp" href="../bolum-01-sdd-ve-aiup-temelleri/ders-03-claude-code-harness-engineering-claude-md-ve-mcp.html"><span class="done-dot">✓</span><span>Ders 1.3: Claude Code ile Harness Mühendisliği: CLAUDE.md, Skills, Hooks ve MCP</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-04-talep-teklif-platformu-vizyonu-ve-sistem-kullanim-senaryolari" href="../bolum-01-sdd-ve-aiup-temelleri/ders-04-talep-teklif-platformu-vizyonu-ve-sistem-kullanim-senaryolari.html"><span class="done-dot">✓</span><span>Ders 1.4: Talep-Teklif Platformu (TeklifAkışı) Vizyonu ve Sistem Kullanım Senaryoları</span></a><a class="lesson-link" data-id="bolum-01-sdd-ve-aiup-temelleri/ders-05-spesifikasyon-deposu-yapisi-adrler-ve-ilksel-dogrulama-dongusu" href="../bolum-01-sdd-ve-aiup-temelleri/ders-05-spesifikasyon-deposu-yapisi-adrler-ve-ilksel-dogrulama-dongusu.html"><span class="done-dot">✓</span><span>Ders 1.5: Spesifikasyon Deposu Yapısı, ADR&#x27;ler ve İlk Deterministik Doğrulama Döngüsü</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">02</span><span>Stratejik DDD ile Talep-Teklif Alanının Keşfi ve Modellemesi</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-01-event-storming-ile-talep-teklif-akisi-kesfi" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-01-event-storming-ile-talep-teklif-akisi-kesfi.html"><span class="done-dot">✓</span><span>Ders 2.1: Event Storming ile Uçtan Uca Talep-Teklif Yaşam Döngüsü</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-02-ortak-dil-ubiquitous-language-ve-sozluk-spesifikasyonu" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-02-ortak-dil-ubiquitous-language-ve-sozluk-spesifikasyonu.html"><span class="done-dot">✓</span><span>Ders 2.2: Ortak Dil (Ubiquitous Language) ve Yaşayan Sözlük Spesifikasyonu</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-03-sinirli-baglamlar-bounded-contexts-ve-alt-alan-siniflandirmasi" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-03-sinirli-baglamlar-bounded-contexts-ve-alt-alan-siniflandirmasi.html"><span class="done-dot">✓</span><span>Ders 2.3: Sınırlı Bağlamlar (Bounded Contexts) ve Çekirdek/Destekleyici/Genel Alt Alanlar</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-04-context-mapping-anti-corruption-layer-ve-sozlesme-tasarimi" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-04-context-mapping-anti-corruption-layer-ve-sozlesme-tasarimi.html"><span class="done-dot">✓</span><span>Ders 2.4: Context Mapping, Anti-Corruption Layer (ACL) ve Modül Sözleşmeleri</span></a><a class="lesson-link" data-id="bolum-02-stratejik-ddd-ve-domain-kesfi/ders-05-claude-ile-stratejik-modelden-spec-dokumanlarina-donusum" href="../bolum-02-stratejik-ddd-ve-domain-kesfi/ders-05-claude-ile-stratejik-modelden-spec-dokumanlarina-donusum.html"><span class="done-dot">✓</span><span>Ders 2.5: Claude Code ile Stratejik Modelden Markdown Spesifikasyonlarına Dönüşüm</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">03</span><span>Java 25, Spring Boot ve Spring Modulith ile Modüler Monolit Temeli</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-01-neden-mikroservis-degil-moduler-monolit" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-01-neden-mikroservis-degil-moduler-monolit.html"><span class="done-dot">✓</span><span>Ders 3.1: Neden Mikroservis Değil Modüler Monolit? Spring Modulith Felsefesi</span></a><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-02-java25-ozellikleri-ile-temiz-domain-modelleme" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-02-java25-ozellikleri-ile-temiz-domain-modelleme.html"><span class="done-dot">✓</span><span>Ders 3.2: Java 25 Özellikleri ile Temiz Domain Modelleme</span></a><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-03-proje-iskeleti-paket-yapisi-ve-modul-sinirlari" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-03-proje-iskeleti-paket-yapisi-ve-modul-sinirlari.html"><span class="done-dot">✓</span><span>Ders 3.3: Proje İskeleti, Paket Yapısı ve Modül Sınırlarının (@ApplicationModule) Kurulumu</span></a><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-04-spring-modulith-event-publication-registry-ve-outbox" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-04-spring-modulith-event-publication-registry-ve-outbox.html"><span class="done-dot">✓</span><span>Ders 3.4: Spring Modulith Event Publication Registry ve Transactional Outbox Kalıbı</span></a><a class="lesson-link" data-id="bolum-03-java25-ve-spring-modulith-temeli/ders-05-claude-ile-modul-iskeleti-uretimi-ve-verify-kapisi" href="../bolum-03-java25-ve-spring-modulith-temeli/ders-05-claude-ile-modul-iskeleti-uretimi-ve-verify-kapisi.html"><span class="done-dot">✓</span><span>Ders 3.5: Claude Code ile Modül İskeleti Üretimi ve ApplicationModules.verify() Kapısı</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">04</span><span>Taktiksel DDD — Değer Nesneleri, Varlıklar ve Aggregate Tasarımı</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-01-java25-recordlari-ile-degismez-deger-nesneleri" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-01-java25-recordlari-ile-degismez-deger-nesneleri.html"><span class="done-dot">✓</span><span>Ders 4.1: Java 25 Record&#x27;ları ile Değişmez Değer Nesneleri (Value Objects)</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-02-service-request-aggregate-koku-ve-invariantlar" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-02-service-request-aggregate-koku-ve-invariantlar.html"><span class="done-dot">✓</span><span>Ders 4.2: ServiceRequest (Talep) Aggregate Kökü ve Değişmezlik (Invariant) Kuralları</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-03-proposal-aggregate-koku-ve-durum-makinesi" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-03-proposal-aggregate-koku-ve-durum-makinesi.html"><span class="done-dot">✓</span><span>Ders 4.3: Proposal (Teklif) Aggregate Kökü ve Teklif Yaşam Döngüsü Durum Makinesi</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-04-domain-events-domain-services-ve-policy-kaliplari" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-04-domain-events-domain-services-ve-policy-kaliplari.html"><span class="done-dot">✓</span><span>Ders 4.4: Domain Events, Domain Services ve Policy (Specification) Kalıpları</span></a><a class="lesson-link" data-id="bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-05-sdd-dongusu-ile-taktiksel-modelin-claude-ile-kodlanmasi" href="../bolum-04-taktiksel-ddd-ve-aggregate-tasarimi/ders-05-sdd-dongusu-ile-taktiksel-modelin-claude-ile-kodlanmasi.html"><span class="done-dot">✓</span><span>Ders 4.5: SDD Döngüsü ile Taktiksel Modelin Claude Code Tarafından Kodlanması ve İncelenmesi</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">05</span><span>Veri Kalıcılığı — jOOQ, Flyway, PostgreSQL ve CQRS Ayrımı</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-01-simon-martinelli-pragmatik-veri-yaklasimi-jooq" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-01-simon-martinelli-pragmatik-veri-yaklasimi-jooq.html"><span class="done-dot">✓</span><span>Ders 5.1: Simon Martinelli&#x27;nin Pragmatik Veri Yaklaşımı: Neden jOOQ + Type-Safe SQL?</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-02-flyway-gocleri-sema-izolasyonu-ve-tablo-sahipligi" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-02-flyway-gocleri-sema-izolasyonu-ve-tablo-sahipligi.html"><span class="done-dot">✓</span><span>Ders 5.2: Flyway Göçleri, Şema İzolasyonu ve Modül Bazlı Tablo Sahipliği</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-03-yazma-modeli-ve-okuma-modeli-cqrs-projeksiyonlari" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-03-yazma-modeli-ve-okuma-modeli-cqrs-projeksiyonlari.html"><span class="done-dot">✓</span><span>Ders 5.3: Yazma Modeli (Aggregate Repository) ve Okuma Modeli (CQRS Projeksiyonları)</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-04-sayfalama-indeksleme-ve-n-plus-1-onleme" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-04-sayfalama-indeksleme-ve-n-plus-1-onleme.html"><span class="done-dot">✓</span><span>Ders 5.4: Sayfalama (Keyset &amp; Offset Pagination), İndeksleme ve N+1 Sorgularının Önlenmesi</span></a><a class="lesson-link" data-id="bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-05-testcontainers-postgresql-entegrasyon-testleri" href="../bolum-05-veri-kaliciligi-jooq-ve-cqrs/ders-05-testcontainers-postgresql-entegrasyon-testleri.html"><span class="done-dot">✓</span><span>Ders 5.5: Testcontainers + PostgreSQL ile Gerçek Veritabanı Entegrasyon Testleri</span></a></div></div><div class="chap-group open"><button class="chap-toggle" type="button"><span class="chap-num">06</span><span>Uygulama Servisleri, Olay Güdümlü Modül İletişimi ve Eşleştirme Motoru</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-01-talep-yayinlama-ve-dogrulama-akisi" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-01-talep-yayinlama-ve-dogrulama-akisi.html"><span class="done-dot">✓</span><span>Ders 6.1: Talep Yayınlama ve Doğrulama Akışı (requests Modülü)</span></a><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-02-teklif-verme-revizyon-ve-geri-cekme-akisi" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-02-teklif-verme-revizyon-ve-geri-cekme-akisi.html"><span class="done-dot">✓</span><span>Ders 6.2: Teklif Verme, Revizyon ve Geri Çekme Akışı (proposals Modülü)</span></a><a class="lesson-link active" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-03-olay-gudumlu-bildirim-ve-akilli-uzman-eslestirme" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-03-olay-gudumlu-bildirim-ve-akilli-uzman-eslestirme.html"><span class="done-dot">✓</span><span>Ders 6.3: Olay Güdümlü Bildirim ve Akıllı Uzman Eşleştirme (matching &amp; notifications Modülleri)</span></a><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-04-teklif-kabulu-sozlesme-ve-idempotent-saga" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-04-teklif-kabulu-sozlesme-ve-idempotent-saga.html"><span class="done-dot">✓</span><span>Ders 6.4: Teklif Kabulü, Sözleşme Oluşturma ve İdempotent Saga / Process Manager (contracts Modülü)</span></a><a class="lesson-link" data-id="bolum-06-olay-gudumlu-modul-iletisimi/ders-05-itibar-degerlendirme-ve-itiraz-yonetimi" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-05-itibar-degerlendirme-ve-itiraz-yonetimi.html"><span class="done-dot">✓</span><span>Ders 6.5: İtibar, Değerlendirme ve İtiraz Yönetimi (reputation &amp; disputes Modülleri)</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">07</span><span>ArchUnit ve Spring Modulith ile Mimari Yönetişim ve AI Korkulukları</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-01-ai-kod-uretiminde-mimari-suruklenmeyi-onlemek" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-01-ai-kod-uretiminde-mimari-suruklenmeyi-onlemek.html"><span class="done-dot">✓</span><span>Ders 7.1: AI Kod Üretiminde Mimari Sürüklenmeyi (Architectural Drift) Önlemek</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-02-archunit-katmanli-altigen-ve-sogan-mimari-kurallari" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-02-archunit-katmanli-altigen-ve-sogan-mimari-kurallari.html"><span class="done-dot">✓</span><span>Ders 7.2: ArchUnit ile Katmanlı, Altıgen (Hexagonal) ve Soğan (Onion) Mimari Kuralları</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-03-domain-safligi-dongusel-bagimlilik-ve-paket-gizliligi" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-03-domain-safligi-dongusel-bagimlilik-ve-paket-gizliligi.html"><span class="done-dot">✓</span><span>Ders 7.3: Domain Saflığı, Döngüsel Bağımlılık Yasağı ve Paket Gizliliği Testleri</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-04-spring-modulith-dokumantasyon-ve-modul-test-izolasyonu" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-04-spring-modulith-dokumantasyon-ve-modul-test-izolasyonu.html"><span class="done-dot">✓</span><span>Ders 7.4: Spring Modulith Dokümantasyon Üretimi (C4 / PlantUML) ve Modül Test İzolasyonu</span></a><a class="lesson-link" data-id="bolum-07-archunit-ve-mimari-yonetisim/ders-05-claude-geri-bildirim-dongusune-archunit-entegrasyonu" href="../bolum-07-archunit-ve-mimari-yonetisim/ders-05-claude-geri-bildirim-dongusune-archunit-entegrasyonu.html"><span class="done-dot">✓</span><span>Ders 7.5: Claude Code Geri Bildirim Döngüsüne ArchUnit ve Özel Kural Motoru Entegrasyonu</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">08</span><span>Biçimsel Yöntemlere Giriş ve TLA+ ile Dağıtık Durum Model Denetimi</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-01-testler-neden-yetmez-sdd-ve-bicimsel-yontemler" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-01-testler-neden-yetmez-sdd-ve-bicimsel-yontemler.html"><span class="done-dot">✓</span><span>Ders 8.1: Testler Neden Yetmez? SDD + Biçimsel Yöntemler Birleşimi</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-02-tla-plus-ve-pluscal-temelleri-safety-ve-liveness" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-02-tla-plus-ve-pluscal-temelleri-safety-ve-liveness.html"><span class="done-dot">✓</span><span>Ders 8.2: TLA+ ve PlusCal Temelleri: Durumlar, Eylemler, Güvenlik (Safety) ve Canlılık (Liveness)</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-03-teklif-kabulunde-cifte-kazanan-yaris-durumu-tla" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-03-teklif-kabulunde-cifte-kazanan-yaris-durumu-tla.html"><span class="done-dot">✓</span><span>Ders 8.3: Teklif Kabulünde Çifte Kazanan (Double-Accept) Yarış Durumunun TLA+ ile Modellenmesi</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-04-event-publication-registry-outbox-tlc-dogrulamasi" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-04-event-publication-registry-outbox-tlc-dogrulamasi.html"><span class="done-dot">✓</span><span>Ders 8.4: Event Publication Registry ve Outbox Teslimat Garantilerinin TLC Model Denetleyici ile Doğrulanması</span></a><a class="lesson-link" data-id="bolum-08-bicimsel-yontemler-ve-tla-plus/ders-05-claude-ile-tla-spesifikasyonu-ve-karsi-ornek-okuma" href="../bolum-08-bicimsel-yontemler-ve-tla-plus/ders-05-claude-ile-tla-spesifikasyonu-ve-karsi-ornek-okuma.html"><span class="done-dot">✓</span><span>Ders 8.5: Claude Code ile TLA+ Spesifikasyonu Yazma, Karşı-Örnek (Counterexample) Okuma ve Java Koduna Yansıtma</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">09</span><span>Z3 SMT Çözücü ile İş Kuralları, Fiyatlandırma ve Kısıt Doğrulaması</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-01-smt-ve-z3-temelleri" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-01-smt-ve-z3-temelleri.html"><span class="done-dot">✓</span><span>Ders 9.1: SMT (Satisfiability Modulo Theories) ve Z3 Temelleri</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-02-talep-teklif-is-kurallarinin-z3-tutarlilik-analizi" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-02-talep-teklif-is-kurallarinin-z3-tutarlilik-analizi.html"><span class="done-dot">✓</span><span>Ders 9.2: Talep-Teklif İş Kurallarının (SLA, Bütçe Aralığı, Zaman Çakışması) Z3 ile Tutarlılık Analizi</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-03-teklif-siralama-ve-cok-kriterli-eslestirme-z3-optimize" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-03-teklif-siralama-ve-cok-kriterli-eslestirme-z3-optimize.html"><span class="done-dot">✓</span><span>Ders 9.3: Teklif Sıralama, Puanlama ve Çok Kriterli Eşleştirme Optimizasyonu (Z3 Optimize)</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-04-java-z3-entegrasyonu-ve-jqwik-ozellik-testleri" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-04-java-z3-entegrasyonu-ve-jqwik-ozellik-testleri.html"><span class="done-dot">✓</span><span>Ders 9.4: Java&#x27;dan Z3 Entegrasyonu ve Otomatik Sınır Değer / Özellik Tabanlı Test Üretimi (jqwik + Z3)</span></a><a class="lesson-link" data-id="bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-05-spesifikasyon-celiskilerini-kod-yazmadan-z3-ile-yakalamak" href="../bolum-09-z3-smt-cozucu-ve-kisit-dogrulama/ders-05-spesifikasyon-celiskilerini-kod-yazmadan-z3-ile-yakalamak.html"><span class="done-dot">✓</span><span>Ders 9.5: Spesifikasyon Çelişkilerini Kod Yazmadan Önce Z3 ile Yakalamak</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">10</span><span>Lean 4 İspat Yardımcısı ile Çekirdek Domain Değişmezlerinin Matematiksel İspatı</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-01-bagimli-tipler-ve-curry-howard-eslesmesi" href="../bolum-10-lean4-ispat-yardimcisi/ders-01-bagimli-tipler-ve-curry-howard-eslesmesi.html"><span class="done-dot">✓</span><span>Ders 10.1: Bağımlı Tipler (Dependent Types) ve Curry-Howard Eşleşmesine Pragmatik Bakış</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-02-lean4-kurulumu-ve-talep-teklif-durum-makinesi" href="../bolum-10-lean4-ispat-yardimcisi/ders-02-lean4-kurulumu-ve-talep-teklif-durum-makinesi.html"><span class="done-dot">✓</span><span>Ders 10.2: Lean 4 Kurulumu ve Talep-Teklif Durum Makinesinin Biçimsel Tanımı</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-03-para-aritmetigi-komisyonsuz-butce-ve-emanet-dengesi" href="../bolum-10-lean4-ispat-yardimcisi/ders-03-para-aritmetigi-komisyonsuz-butce-ve-emanet-dengesi.html"><span class="done-dot">✓</span><span>Ders 10.3: Para Aritmetiği, Komisyonsuz Bütçe Korunumu ve Emanet (Escrow) Dengesinin İspatı</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-04-idempotensi-monotonik-gecisler-ve-iptal-iade-teoremleri" href="../bolum-10-lean4-ispat-yardimcisi/ders-04-idempotensi-monotonik-gecisler-ve-iptal-iade-teoremleri.html"><span class="done-dot">✓</span><span>Ders 10.4: İdempotensi, Monotonik Durum Geçişleri ve İptal/İade Kurallarının Teoremleri</span></a><a class="lesson-link" data-id="bolum-10-lean4-ispat-yardimcisi/ders-05-lean4-ispatlarindan-java25-tip-guvenli-tasarima-kopru" href="../bolum-10-lean4-ispat-yardimcisi/ders-05-lean4-ispatlarindan-java25-tip-guvenli-tasarima-kopru.html"><span class="done-dot">✓</span><span>Ders 10.5: Lean 4 İspatlarından Java 25 Tip Güvenli Tasarıma (Sealed Interfaces &amp; Exhaustive Switch) Köprü</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">11</span><span>Modern Donanımdan En İyi Şekilde Yararlanma — Java 25 ve Mekanik Sempati</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-01-mekanik-sempati-cpu-onbellekleri-ve-bellek-yerelligi" href="../bolum-11-modern-donanim-ve-java25-performans/ders-01-mekanik-sempati-cpu-onbellekleri-ve-bellek-yerelligi.html"><span class="done-dot">✓</span><span>Ders 11.1: Mekanik Sempati (Mechanical Sympathy): CPU Önbellekleri, False Sharing ve Bellek Yerelliği</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-02-java25-virtual-threads-structured-concurrency-ve-scoped-values" href="../bolum-11-modern-donanim-ve-java25-performans/ders-02-java25-virtual-threads-structured-concurrency-ve-scoped-values.html"><span class="done-dot">✓</span><span>Ders 11.2: Java 25 Virtual Threads (Project Loom), Structured Concurrency ve Scoped Values</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-03-generational-zgc-compact-object-headers-ve-dusuk-gecikme" href="../bolum-11-modern-donanim-ve-java25-performans/ders-03-generational-zgc-compact-object-headers-ve-dusuk-gecikme.html"><span class="done-dot">✓</span><span>Ders 11.3: Generational ZGC, Compact Object Headers (JEP 519) ve Düşük Gecikmeli Bellek Yönetimi</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-04-vector-api-simd-ve-ffm-api-ile-teklif-puanlama" href="../bolum-11-modern-donanim-ve-java25-performans/ders-04-vector-api-simd-ve-ffm-api-ile-teklif-puanlama.html"><span class="done-dot">✓</span><span>Ders 11.4: Vector API (SIMD) ve Foreign Function &amp; Memory (FFM) API ile Yüksek Hızlı Teklif Puanlama</span></a><a class="lesson-link" data-id="bolum-11-modern-donanim-ve-java25-performans/ders-05-jmh-benchmark-aot-onbellekleme-ve-graalvm-karsilastirmasi" href="../bolum-11-modern-donanim-ve-java25-performans/ders-05-jmh-benchmark-aot-onbellekleme-ve-graalvm-karsilastirmasi.html"><span class="done-dot">✓</span><span>Ders 11.5: JMH Mikro-Benchmark, Ahead-of-Time (AOT) Önbellekleme (JEP 483/514/515) ve GraalVM Karşılaştırması</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">12</span><span>Gözlemlenebilirlik (Observability) — OpenTelemetry, Micrometer ve İş Metrikleri</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-01-uc-sutun-ve-surekli-profilleme-jfr" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-01-uc-sutun-ve-surekli-profilleme-jfr.html"><span class="done-dot">✓</span><span>Ders 12.1: Üç Sütun + Profilleme: Loglar, Metrikler, Dağıtık İzler (Traces) ve Sürekli Profilleme (JFR)</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-02-spring-boot-opentelemetry-modul-arasi-iz-yayilimi" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-02-spring-boot-opentelemetry-modul-arasi-iz-yayilimi.html"><span class="done-dot">✓</span><span>Ders 12.2: Spring Boot + OpenTelemetry ile Modüller Arası İz Yayılımı (Context Propagation)</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-03-is-odakli-metrikler-golden-signals-ve-domain-kpilari" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-03-is-odakli-metrikler-golden-signals-ve-domain-kpilari.html"><span class="done-dot">✓</span><span>Ders 12.3: İş Odaklı Metrikler (Golden Signals &amp; Domain KPI&#x27;ları: Teklif Dönüşüm Oranı, Eşleşme Süresi)</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-04-yapilandirilmis-loglama-korelasyon-ve-kvkk-maskeleme" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-04-yapilandirilmis-loglama-korelasyon-ve-kvkk-maskeleme.html"><span class="done-dot">✓</span><span>Ders 12.4: Yapılandırılmış Loglama, Korelasyon Kimlikleri ve KVKK Uyumlu Veri Maskeleme</span></a><a class="lesson-link" data-id="bolum-12-gozlemlenebilirlik-opentelemetry/ders-05-grafana-tempo-prometheus-ve-slo-sli-panolari" href="../bolum-12-gozlemlenebilirlik-opentelemetry/ders-05-grafana-tempo-prometheus-ve-slo-sli-panolari.html"><span class="done-dot">✓</span><span>Ders 12.5: Grafana, Tempo, Prometheus ve Alerting ile SLO/SLI Tabanlı İşletim Panoları</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">13</span><span>API, Arayüz ve Sözleşme Odaklı Entegrasyonlar</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-01-pragmatik-arayuz-secenekleri-vaadin-ve-rest-openapi" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-01-pragmatik-arayuz-secenekleri-vaadin-ve-rest-openapi.html"><span class="done-dot">✓</span><span>Ders 13.1: Pragmatik Arayüz Seçenekleri: Vaadin Full-Stack Java vs. REST/OpenAPI + Modern Web</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-02-problem-details-rfc9457-idempotency-ve-versiyonlu-api" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-02-problem-details-rfc9457-idempotency-ve-versiyonlu-api.html"><span class="done-dot">✓</span><span>Ders 13.2: Problem Details (RFC 9457), İdempotency-Key ve Versiyonlu API Tasarımı</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-03-gercek-zamanli-teklif-bildirimleri-sse-ve-virtual-threads" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-03-gercek-zamanli-teklif-bildirimleri-sse-ve-virtual-threads.html"><span class="done-dot">✓</span><span>Ders 13.3: Gerçek Zamanlı Teklif Bildirimleri: Server-Sent Events (SSE) ve Virtual Thread Akışları</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-04-tuketici-odakli-sozlesme-testleri-ve-openapi-dogrulamasi" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-04-tuketici-odakli-sozlesme-testleri-ve-openapi-dogrulamasi.html"><span class="done-dot">✓</span><span>Ders 13.4: Tüketici Odaklı Sözleşme Testleri ve OpenAPI Spesifikasyonundan Otomatik Doğrulama</span></a><a class="lesson-link" data-id="bolum-13-api-arayuz-ve-sozlesme-testleri/ders-05-claude-ile-uctan-uca-ozellik-dilimi-vertical-slice" href="../bolum-13-api-arayuz-ve-sozlesme-testleri/ders-05-claude-ile-uctan-uca-ozellik-dilimi-vertical-slice.html"><span class="done-dot">✓</span><span>Ders 13.5: Claude Code ile Uçtan Uca Özellik Dilimi (Vertical Slice) Geliştirme Pratiği</span></a></div></div><div class="chap-group"><button class="chap-toggle" type="button"><span class="chap-num">14</span><span>Üretim Hazırlığı, Güvenlik, Evrimsel Mimari ve Uçtan Uca Teslim</span></button><div class="chap-lessons"><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-01-ci-cd-kalite-kapilari-spec-archunit-tla-z3-lean-pipeline" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-01-ci-cd-kalite-kapilari-spec-archunit-tla-z3-lean-pipeline.html"><span class="done-dot">✓</span><span>Ders 14.1: Birleşik Kalite Kapısı (CI/CD): Spec Lint, ArchUnit, TLA+, Z3, Lean 4 ve JUnit Pipeline&#x27;ı</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-02-kapsamli-test-piramidi-testcontainers-ve-kaos-testleri" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-02-kapsamli-test-piramidi-testcontainers-ve-kaos-testleri.html"><span class="done-dot">✓</span><span>Ders 14.2: Kapsamlı Test Stratejisi: Testcontainers, Mutasyon Testi (PITest) ve Kaos Mühendisliği</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-03-guvenlik-kvkk-denetim-izleri-ve-sifreli-veri-yonetimi" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-03-guvenlik-kvkk-denetim-izleri-ve-sifreli-veri-yonetimi.html"><span class="done-dot">✓</span><span>Ders 14.3: Güvenlik, Çok Kiracılık, Denetim İzleri (Audit Log) ve KVKK/Şifreleme Mimarisi</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-04-sifir-kesintili-yayin-expand-contract-ve-gozlemlenebilir-rollout" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-04-sifir-kesintili-yayin-expand-contract-ve-gozlemlenebilir-rollout.html"><span class="done-dot">✓</span><span>Ders 14.4: Sıfır Kesintili Yayın: Expand-Contract Şema Göçleri ve Gözlemlenebilir Canary Rollout</span></a><a class="lesson-link" data-id="bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-05-mimari-evrim-canli-spesifikasyonlar-ve-gelecek-yol-haritasi" href="../bolum-14-uretim-hazirligi-ve-evrimsel-mimari/ders-05-mimari-evrim-canli-spesifikasyonlar-ve-gelecek-yol-haritasi.html"><span class="done-dot">✓</span><span>Ders 14.5: Yaşayan Spesifikasyonlarla Mimari Evrim ve Kitabın Özeti: Yeni Nesil Yazılım Mühendisliği</span></a></div></div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="article">
+        <div class="breadcrumb"><a href="../index.html">Ana Sayfa</a> › <span>Bölüm 06: Uygulama Servisleri, Olay Güdümlü Modül İletişimi ve Eşleştirme Motoru</span></div><div class="lesson-meta-bar"><span>⏱ Tahmini okuma: 7 dk · 1,180 kelime</span><button class="mark-done-btn" id="mark-done-btn" type="button" onclick="toggleReadCurrent()">Okundu Olarak İşaretle</button></div><h1 class="lesson-title">Ders 6.3: Olay Güdümlü Bildirim ve Akıllı Uzman Eşleştirme (<code>matching</code> &amp; <code>notifications</code> Modülleri)</h1>
+<blockquote><p><strong>Hedef:</strong> <code>ServiceRequestPublishedEvent</code> olayını <code>@ApplicationModuleListener</code> ile tüketen <code>matching</code> modülünde kategori/bölge/itibar tabanlı aday puanlama motorunu kurmak, <code>ProviderMatchedEvent</code> yayınlamak ve <code>notifications</code> modülünde idempotent asenkron bildirim akışını gerçekleştirmek.</p></blockquote>
+<h2 id="1-kavramsal-temel-ve-mimari-gerekce">1. Kavramsal Temel ve Mimari Gerekçe</h2>
+<p>Bir talep-teklif platformunda müşteri talebi yayınladığı anda, ilgili uzmanlara doğru zamanda ve alakasız gürültü yaratmadan ulaşabilmek dönüşüm oranını belirleyen ana faktördür. Bu akışı <code>PublishServiceRequestUseCase</code> içine senkron olarak koymak iki ciddi mimari soruna yol açar:</p>
+<ol><li><strong>Gecikme ve Kırılganlık:</strong> Eşleştirme sorgusu veya e-posta/push servisi yavaşladığında müşterinin &quot;Talebi Yayınla&quot; isteği zaman aşımına uğrar.</li><li><strong>Modül Sınırlarının İhlali:</strong> <code>requests</code> modülü uzman profillerini, puanlama katsayılarını ve bildirim kanallarını bilmek zorunda kalır.</li></ol>
+<p>Spring Modulith&#x27;in <strong><code>@ApplicationModuleListener</code></strong> anotasyonu bu problemi zarifçe çözer. <code>@ApplicationModuleListener</code>, aslında üç Spring davranışının birleşimidir:</p>
+<ul><li><code>@Async</code>: Olayı çağıran iş parçacığından bağımsız arka plan yürütücüsünde işler.</li><li><code>@Transactional(propagation = Propagation.REQUIRES_NEW)</code>: Her dinleyici kendi bağımsız veritabanı işleminde çalışır.</li><li><code>@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code>: Yalnızca <code>requests</code> modülünün işlemi başarıyla commit edildikten sonra tetiklenir.</li></ul>
+<p>Ayrıca Spring Modulith Event Publication Registry sayesinde, uygulama tam eşleştirme sırasında çökse bile tamamlanmamış olaylar başlangıçta otomatik olarak yeniden işlenir (<em>at-least-once delivery</em>).</p>
+<h2 id="2-spesifikasyon-sdd-ve-tasarim-karari">2. Spesifikasyon (SDD) ve Tasarım Kararı</h2>
+<p><code>specs/matching/uc-03-smart-provider-matching.md</code> spesifikasyonu puanlama modelini ve eşik değerlerini netleştirir:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">MARKDOWN</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-markdown"># UC-03: Akıllı Uzman Eşleştirme ve Asenkron Bildirim
+
+## Tetikleyici
+- `ServiceRequestPublishedEvent` (`requests` modülünden)
+
+## Aday Filtreleme (Hard Constraints)
+1. Uzman `VERIFIED` (diploma/lisans doğrulanmış) ve `ACTIVE` durumda olmalıdır.
+2. Uzmanın uzmanlık kategorileri talep `categoryCode` değerini içermelidir.
+3. Uzman online hizmet vermiyorsa talep `cityCode` ile eşleşmelidir.
+
+## Puanlama Formülü (0.00 - 1.00 arası normalize)
+- Kategori Uzmanlık Uyumu (`w = 0.35`): Ana kategori 1.0, yan kategori 0.6
+- Bölge Yakınlığı (`w = 0.25`): Aynı ilçe 1.0, aynı il 0.7, online 0.6
+- İtibar Skoru (`w = 0.25`): `reputation` modülünden senkronize edilen Wilson skoru (0.0 - 1.0)
+- Yanıt Hızı (`w = 0.15`): Medyan ilk teklif süresi &lt; 2 saat ise 1.0, &lt; 12 saat 0.6, aksi 0.3
+
+## Çıktı ve Bildirim Kuralı
+- Eşik puan &gt;= 0.55 olan en yüksek puanlı ilk 15 uzman seçilir.
+- Her seçilen uzman için `ProviderMatchedEvent` yayınlanır.
+- `notifications` modülü aynı `(requestId, providerId, channel)` üçlüsü için
+  en fazla 1 bildirim gönderir (idempotent tüketim).</code></pre></div>
+<h2 id="3-adim-adim-uygulama-teklifakisi">3. Adım Adım Uygulama (TeklifAkışı)</h2>
+<h3 id="3-1-puanlama-motoru-providerscoringengine">3.1. Puanlama Motoru (<code>ProviderScoringEngine</code>)</h3>
+<p>Saf iş mantığını dış bağımlılıklardan arındırılmış bir alan servisinde (<code>ProviderScoringEngine</code>) topluyoruz; böylece puanlama katsayıları birim testlerle milisaniyeler içinde sınanabilir:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.matching.domain;
+
+import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Comparator;
+import java.util.List;
+
+@Component
+public class ProviderScoringEngine {
+
+    private static final BigDecimal W_CATEGORY = new BigDecimal(&quot;0.35&quot;);
+    private static final BigDecimal W_LOCATION = new BigDecimal(&quot;0.25&quot;);
+    private static final BigDecimal W_REPUTATION = new BigDecimal(&quot;0.25&quot;);
+    private static final BigDecimal W_RESPONSE = new BigDecimal(&quot;0.15&quot;);
+    private static final BigDecimal MIN_MATCH_SCORE = new BigDecimal(&quot;0.55&quot;);
+    private static final int MAX_CANDIDATES = 15;
+
+    public List&lt;ScoredProvider&gt; rankCandidates(
+            MatchCriteria criteria, List&lt;ProviderCandidate&gt; candidates) {
+        return candidates.stream()
+                .map(candidate -&gt; score(criteria, candidate))
+                .filter(scored -&gt; scored.totalScore().compareTo(MIN_MATCH_SCORE) &gt;= 0)
+                .sorted(Comparator.comparing(ScoredProvider::totalScore).reversed())
+                .limit(MAX_CANDIDATES)
+                .toList();
+    }
+
+    private ScoredProvider score(MatchCriteria criteria, ProviderCandidate candidate) {
+        BigDecimal catScore = candidate.primaryCategory().equals(criteria.categoryCode())
+                ? BigDecimal.ONE : new BigDecimal(&quot;0.60&quot;);
+
+        BigDecimal locScore = calculateLocationScore(criteria, candidate);
+        BigDecimal repScore = candidate.wilsonReputationScore(); // 0.00 - 1.00
+        BigDecimal respScore = calculateResponseScore(candidate.medianResponseMinutes());
+
+        BigDecimal total = catScore.multiply(W_CATEGORY)
+                .add(locScore.multiply(W_LOCATION))
+                .add(repScore.multiply(W_REPUTATION))
+                .add(respScore.multiply(W_RESPONSE))
+                .setScale(4, RoundingMode.HALF_UP);
+
+        return new ScoredProvider(candidate.providerId(), total,
+                catScore, locScore, repScore, respScore);
+    }
+
+    private BigDecimal calculateLocationScore(MatchCriteria c, ProviderCandidate p) {
+        if (p.cityCode().equals(c.cityCode()) &amp;&amp; p.districtCode().equals(c.districtCode())) {
+            return BigDecimal.ONE;
+        }
+        if (p.cityCode().equals(c.cityCode())) {
+            return new BigDecimal(&quot;0.70&quot;);
+        }
+        return p.supportsOnline() ? new BigDecimal(&quot;0.60&quot;) : BigDecimal.ZERO;
+    }
+
+    private BigDecimal calculateResponseScore(int medianMinutes) {
+        if (medianMinutes &lt;= 120) return BigDecimal.ONE;
+        if (medianMinutes &lt;= 720) return new BigDecimal(&quot;0.60&quot;);
+        return new BigDecimal(&quot;0.30&quot;);
+    }
+}</code></pre></div>
+<h3 id="3-2-matching-modulu-olay-dinleyicisi-ve-providermatchedevent">3.2. <code>matching</code> Modülü Olay Dinleyicisi ve <code>ProviderMatchedEvent</code></h3>
+<p><code>com.teklifakisi.matching</code> kök paketinde dışa açık <code>ProviderMatchedEvent</code> kaydını ve <code>MatchingEventListener</code> bileşenini tanımlıyoruz:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.matching;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+public record ProviderMatchedEvent(
+        UUID matchId,
+        UUID requestId,
+        UUID providerId,
+        String categoryCode,
+        BigDecimal matchScore,
+        Instant matchedAt
+) {
+}</code></pre></div>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.matching.application;
+
+import com.teklifakisi.matching.ProviderMatchedEvent;
+import com.teklifakisi.matching.domain.*;
+import com.teklifakisi.requests.ServiceRequestPublishedEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.modulith.events.ApplicationModuleListener;
+import org.springframework.stereotype.Component;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+
+@Component
+public class MatchingEventListener {
+
+    private static final Logger log = LoggerFactory.getLogger(MatchingEventListener.class);
+
+    private final ProviderCandidateQuery candidateQuery;
+    private final ProviderScoringEngine scoringEngine;
+    private final MatchRecordRepository matchRecordRepository;
+    private final ApplicationEventPublisher eventPublisher;
+    private final Clock clock;
+
+    public MatchingEventListener(
+            ProviderCandidateQuery candidateQuery,
+            ProviderScoringEngine scoringEngine,
+            MatchRecordRepository matchRecordRepository,
+            ApplicationEventPublisher eventPublisher,
+            Clock clock) {
+        this.candidateQuery = candidateQuery;
+        this.scoringEngine = scoringEngine;
+        this.matchRecordRepository = matchRecordRepository;
+        this.eventPublisher = eventPublisher;
+        this.clock = clock;
+    }
+
+    @ApplicationModuleListener
+    void on(ServiceRequestPublishedEvent event) {
+        var criteria = new MatchCriteria(
+                event.categoryCode(), event.cityCode(), event.districtCode());
+
+        List&lt;ProviderCandidate&gt; candidates = candidateQuery.findEligibleProviders(
+                event.categoryCode(), event.cityCode());
+
+        List&lt;ScoredProvider&gt; ranked = scoringEngine.rankCandidates(criteria, candidates);
+        Instant now = clock.instant();
+
+        for (ScoredProvider match : ranked) {
+            if (matchRecordRepository.existsByRequestIdAndProviderId(
+                    event.requestId(), match.providerId())) {
+                continue; // At-least-once teslimatta mükerrer eşleştirme koruması
+            }
+            UUID matchId = UUID.randomUUID();
+            matchRecordRepository.save(new MatchRecord(
+                    matchId, event.requestId(), match.providerId(), match.totalScore(), now));
+
+            eventPublisher.publishEvent(new ProviderMatchedEvent(
+                    matchId, event.requestId(), match.providerId(),
+                    event.categoryCode(), match.totalScore(), now));
+        }
+
+        log.info(&quot;Talep {} için {} uygun uzman eşleştirildi.&quot;, event.requestId(), ranked.size());
+    }
+}</code></pre></div>
+<h3 id="3-3-notifications-modulu-idempotent-asenkron-bildirim">3.3. <code>notifications</code> Modülü: İdempotent Asenkron Bildirim</h3>
+<p><code>notifications</code> modülü yalnızca <code>ProviderMatchedEvent</code> sözleşmesine bağımlıdır; <code>requests</code> veya <code>matching</code> iç detaylarını bilmez:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.notifications.application;
+
+import com.teklifakisi.matching.ProviderMatchedEvent;
+import com.teklifakisi.notifications.domain.NotificationChannel;
+import com.teklifakisi.notifications.domain.NotificationDispatcher;
+import com.teklifakisi.notifications.domain.NotificationLog;
+import com.teklifakisi.notifications.domain.NotificationLogRepository;
+import org.springframework.modulith.events.ApplicationModuleListener;
+import org.springframework.stereotype.Component;
+
+import java.time.Clock;
+
+@Component
+public class NotificationEventListener {
+
+    private final NotificationLogRepository logRepository;
+    private final NotificationDispatcher dispatcher;
+    private final Clock clock;
+
+    public NotificationEventListener(
+            NotificationLogRepository logRepository,
+            NotificationDispatcher dispatcher,
+            Clock clock) {
+        this.logRepository = logRepository;
+        this.dispatcher = dispatcher;
+        this.clock = clock;
+    }
+
+    @ApplicationModuleListener
+    void on(ProviderMatchedEvent event) {
+        String dedupKey = &quot;MATCH:&quot; + event.requestId() + &quot;:&quot; + event.providerId();
+        if (logRepository.existsByDeduplicationKey(dedupKey)) {
+            return;
+        }
+
+        String title = &quot;Yeni Eşleşen Talep (&quot; + event.categoryCode() + &quot;)&quot;;
+        String body = &quot;Profilinizle %&quot; + event.matchScore().movePointRight(2).intValue()
+                + &quot; uyumlu yeni bir hizmet talebi yayınlandı.&quot;;
+
+        dispatcher.send(event.providerId(), NotificationChannel.PUSH_AND_EMAIL, title, body);
+        logRepository.save(NotificationLog.sent(
+                dedupKey, event.providerId(), NotificationChannel.PUSH_AND_EMAIL, clock.instant()));
+    }
+}</code></pre></div>
+<h2 id="4-dogrulama-test-ve-korkuluklar">4. Doğrulama, Test ve Korkuluklar</h2>
+<p><code>matching</code> modülünün olaydan olaya (<em>event-in, event-out</em>) davranışını <code>@ApplicationModuleTest</code> ve <code>Scenario</code> API ile doğruluyoruz:</p>
+<div class="code-wrap"><div class="code-header"><span class="code-lang">JAVA</span><button class="copy-btn" type="button" onclick="copyCode(this)">Kopyala</button></div><pre><code class="language-java">package com.teklifakisi.matching;
+
+import com.teklifakisi.matching.domain.ProviderCandidate;
+import com.teklifakisi.matching.domain.ProviderCandidateQuery;
+import com.teklifakisi.requests.ServiceRequestPublishedEvent;
+import org.junit.jupiter.api.Test;
+import org.springframework.modulith.test.ApplicationModuleTest;
+import org.springframework.modulith.test.Scenario;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.UUID;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
+
+@ApplicationModuleTest
+class MatchingModuleTest {
+
+    @MockitoBean
+    ProviderCandidateQuery candidateQuery;
+
+    @Test
+    void shouldRankEligibleProvidersAndPublishMatchedEvents(Scenario scenario) {
+        UUID requestId = UUID.randomUUID();
+        UUID topProviderId = UUID.randomUUID();
+        UUID lowScoreProviderId = UUID.randomUUID();
+
+        when(candidateQuery.findEligibleProviders(&quot;PSIKOLOJI_BDT&quot;, &quot;34&quot;)).thenReturn(List.of(
+                new ProviderCandidate(topProviderId, &quot;PSIKOLOJI_BDT&quot;, &quot;34&quot;, &quot;KADIKOY&quot;,
+                        true, new BigDecimal(&quot;0.92&quot;), 45),
+                new ProviderCandidate(lowScoreProviderId, &quot;GENEL&quot;, &quot;06&quot;, &quot;CANKAYA&quot;,
+                        false, new BigDecimal(&quot;0.20&quot;), 1440)
+        ));
+
+        var published = new ServiceRequestPublishedEvent(
+                UUID.randomUUID(), requestId, UUID.randomUUID(),
+                &quot;PSIKOLOJI_BDT&quot;, &quot;34&quot;, &quot;KADIKOY&quot;,
+                new BigDecimal(&quot;1500&quot;), new BigDecimal(&quot;2500&quot;), &quot;TRY&quot;,
+                Instant.now().plus(7, ChronoUnit.DAYS), Instant.now());
+
+        scenario.publish(published)
+                .andWaitForEventOfType(ProviderMatchedEvent.class)
+                .matching(e -&gt; e.providerId().equals(topProviderId))
+                .toArriveAndVerify(ev -&gt; {
+                    assertThat(ev.matchScore()).isGreaterThan(new BigDecimal(&quot;0.90&quot;));
+                    assertThat(ev.requestId()).isEqualTo(requestId);
+                });
+    }
+}</code></pre></div>
+<h3 id="korkuluklar">Korkuluklar</h3>
+<ul><li><strong>Döngüsel Bağımlılık Yasağı:</strong> <code>ApplicationModules.of(TeklifAkisiApplication.class).verify()</code> testi, <code>notifications</code> -&gt; <code>matching</code> -&gt; <code>requests</code> yönlü bağımlılık grafiğinde döngü olmamasını garanti eder.</li><li><strong>Dead-Letter ve Yeniden Deneme:</strong> <code>spring.modulith.events.republish-outstanding-events-on-restart=true</code> ayarı ile bildirim sağlayıcısı geçici hata verdiğinde olay kaybolmaz.</li></ul>
+<h2 id="5-bolum-ozeti-ve-sonraki-adima-kopru">5. Bölüm Özeti ve Sonraki Adıma Köprü</h2>
+<p>Bu derste elde ettiklerimiz:</p>
+<ul><li>☑ <code>ProviderScoringEngine</code> ile ağırlıklı kategori, bölge, itibar ve yanıt hızı puanlamasını kurduk.</li><li>☑ <code>@ApplicationModuleListener</code> ile <code>requests</code> -&gt; <code>matching</code> -&gt; <code>notifications</code> olay zincirini gevşek bağlı ve idempotent hale getirdik.</li><li>☑ <code>Scenario</code> API ile olaydan olaya eşleştirme doğrulamasını yazdık.</li></ul>
+<p>Uzmanlar bildirimleri aldı, tekliflerini sundu ve müşteri en uygun teklifi seçmeye hazır. Bir sonraki derste (<strong>Ders 6.4</strong>), teklif kabul edildiğinde birden fazla modülü koordine eden idempotent <strong>Saga / Process Manager</strong> ve telafi (<em>compensation</em>) akışını tasarlayacağız.</p><nav class="pager"><a class="pager-card prev" id="prev-lesson" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-02-teklif-verme-revizyon-ve-geri-cekme-akisi.html"><div class="pager-dir">← Önceki Ders</div><div class="pager-title">Ders 6.2: Teklif Verme, Revizyon ve Geri Çekme Akışı (proposals Modülü)</div></a><a class="pager-card next" id="next-lesson" href="../bolum-06-olay-gudumlu-modul-iletisimi/ders-04-teklif-kabulu-sozlesme-ve-idempotent-saga.html"><div class="pager-dir">Sonraki Ders →</div><div class="pager-title">Ders 6.4: Teklif Kabulü, Sözleşme Oluşturma ve İdempotent Saga / Process Manager (contracts Modülü)</div></a></nav>
+      </div>
+    </main>
+
+    <aside class="toc"><div class="toc-title">Bu Derste</div><a class="lvl-2" href="#1-kavramsal-temel-ve-mimari-gerekce">1. Kavramsal Temel ve Mimari Gerekçe</a><a class="lvl-2" href="#2-spesifikasyon-sdd-ve-tasarim-karari">2. Spesifikasyon (SDD) ve Tasarım Kararı</a><a class="lvl-2" href="#3-adim-adim-uygulama-teklifakisi">3. Adım Adım Uygulama (TeklifAkışı)</a><a class="lvl-3" href="#3-1-puanlama-motoru-providerscoringengine">3.1. Puanlama Motoru (ProviderScoringEngine)</a><a class="lvl-3" href="#3-2-matching-modulu-olay-dinleyicisi-ve-providermatchedevent">3.2. matching Modülü Olay Dinleyicisi ve ProviderMatchedEvent</a><a class="lvl-3" href="#3-3-notifications-modulu-idempotent-asenkron-bildirim">3.3. notifications Modülü: İdempotent Asenkron Bildirim</a><a class="lvl-2" href="#4-dogrulama-test-ve-korkuluklar">4. Doğrulama, Test ve Korkuluklar</a><a class="lvl-3" href="#korkuluklar">Korkuluklar</a><a class="lvl-2" href="#5-bolum-ozeti-ve-sonraki-adima-kopru">5. Bölüm Özeti ve Sonraki Adıma Köprü</a></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script>if (window.hljs) hljs.highlightAll();</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

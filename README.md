@@ -1,5 +1,8 @@
 # SDD ve DDD ile Talep-Teklif Platformu: Java 25, Spring Modulith, Biçimsel Yöntemler ve Modern Donanım Mühendisliği
 
+**📖 Online Okuma Sitesi:** https://aliturgutbozkurt.github.io/sdd-ddd-talep-teklif-platformu-kitap/  
+**📄 PDF İndir:** [SDD-ve-DDD-ile-Talep-Teklif-Platformu.pdf](SDD-ve-DDD-ile-Talep-Teklif-Platformu.pdf)
+
 **Simon Martinelli'nin Spec-Driven Development (SDD) ve AI Unified Process (AIUP) yaklaşımıyla, Claude Code ajanı eşliğinde, sıfırdan üretime komisyonsuz bir Talep-Teklif Platformu (*TeklifAkışı*) inşa etme rehberi.**
 
 ---
